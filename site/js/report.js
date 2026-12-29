@@ -20,8 +20,9 @@
     var d = iso ? new Date(iso) : new Date();
     return d.toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "UTC" }) + " UTC";
   }
+  // The RateCheck live report is free and open to everyone (RateCheck Pro $19 is the downloadable data pack).
   function proState() {
-    try { var o = JSON.parse(localStorage.getItem(PRO_STORE) || "null"); return o && o.kind ? o : null; } catch (e) { return null; }
+    return { kind: "free" };
   }
   function quantile(sorted, q) {
     var n = sorted.length; if (!n) return null; if (n === 1) return sorted[0];
@@ -72,7 +73,7 @@
     var h = [];
     h.push('<header class="rp-head"><div><div class="rp-brand"><span class="mark">R</span> RateCheck</div><div style="font-size:10.5px;color:#667085;margin-top:4px">Live Freelance Rate Benchmarks · Ivy Studio</div></div>' +
       '<div class="rp-meta"><b>Freelance Rate Report</b><br>Generated ' + esc(generated) + '<br>Data snapshot <b>' + esc(fmtDate(data.meta.generated_at)) + '</b> (' + esc(data.meta.generated_at_kst || "") + ')<br>' +
-      (license ? (license.kind === "license" ? "Pro license" : "Pro preview access") : "Pro") + '</div></header>');
+      (license ? "Free live report · RateCheck 2026" : "Free live report · RateCheck 2026") + '</div></header>');
 
     h.push('<div class="rp-title-row"><p class="rp-kicker">Hourly rate benchmark · ' + esc(LEVEL_LABELS[level] || "All levels") + '</p><h1>' + esc(role.name) + ' rates in ' + esc(region.name) + '</h1>' +
       '<p class="sub">' + esc(role.category || "") + ' — ' + esc(role.blurb || "") + '</p></div>');

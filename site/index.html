@@ -37,7 +37,7 @@
       </nav>
       <div class="nav-actions">
         <span class="pill pill-live" id="nav-updated" title="Snapshot date">Live data</span>
-        <button class="btn btn-ghost btn-sm" id="nav-pro" type="button">Pro · $9</button>
+        <button class="btn btn-gold btn-sm" id="nav-pro" type="button" data-open-modal>💳 RateCheck Pro · $19</button>
       </div>
     </div>
   </header>
@@ -94,6 +94,14 @@
             <div><dt>Sources checked</dt><dd id="stat-sources">__STAT_SOURCES__</dd></div>
             <div><dt>Benchmarks</dt><dd id="stat-benchmarks">__STAT_BENCHMARKS__</dd></div>
           </dl>
+
+          <div class="hero-pro" id="hero-pro">
+            <div class="hero-pro-text">
+              <b>Want the whole 2026 dataset? RateCheck Pro — $19 one-time</b>
+              <span>80 benchmarks · 888 quote-verified rate points with quotes &amp; source URLs · 157 sources · 10-page report PDF · 2 CSVs · Excel Rate-Setting Workbook — instant ZIP download.</span>
+            </div>
+            <button class="btn btn-gold" type="button" id="hero-pro-btn" data-open-modal>💳 Buy RateCheck Pro — $19 →</button>
+          </div>
         </div>
       </section>
 
@@ -198,39 +206,39 @@
           <div class="section-head">
             <div>
               <p class="kicker">Pricing</p>
-              <h2>Free to check. $9 to go pro — once.</h2>
-              <p class="section-sub">No subscription. No account required for the free tier.</p>
+              <h2>Free to check live. $19 for the full 2026 data pack — once.</h2>
+              <p class="section-sub">No subscription. No account required. Every lookup on this page is free — the $19 pack is the complete downloadable dataset.</p>
             </div>
           </div>
           <div class="price-grid">
             <article class="price-card">
-              <h3>Free</h3>
+              <h3>Free live tool</h3>
               <p class="price"><span>$</span>0</p>
               <p class="price-note">Forever · no sign-up</p>
               <ul class="feature-list">
-                <li>5 benchmark lookups per day</li>
-                <li>Median hourly rate &amp; typical range</li>
-                <li>Sample size and top 3 sources</li>
-                <li>Region &amp; seniority filters</li>
-                <li>Copy a plain-text rate summary</li>
+                <li>Unlimited benchmark lookups</li>
+                <li>Median hourly rate &amp; typical range (P25–P75)</li>
+                <li>All sources with verbatim quotes &amp; verification</li>
+                <li>Region &amp; seniority filters · compare up to 4 roles</li>
+                <li>Copy a rate summary · CSV export · printable PDF report</li>
               </ul>
               <button class="btn btn-ghost btn-block" type="button" id="free-cta">Search a role</button>
             </article>
             <article class="price-card price-pro">
-              <div class="price-badge">Pro</div>
-              <h3>RateCheck Pro</h3>
-              <p class="price"><span>$</span>9 <small>one-time</small></p>
-              <p class="price-note">Lifetime access · no renewal</p>
+              <div class="price-badge">Pro · $19</div>
+              <h3>RateCheck Pro — 2026 Benchmark Pack</h3>
+              <p class="price"><span>$</span>19 <small>one-time</small></p>
+              <p class="price-note">Instant ZIP download from Gumroad · lifetime v1.x updates</p>
               <ul class="feature-list">
-                <li>Unlimited benchmark lookups</li>
-                <li>Every source, quote &amp; verification status</li>
-                <li>Full rate-point table with seniority &amp; region</li>
-                <li>Print-ready PDF reports (full source appendix)</li>
-                <li>Role comparison up to 4 roles side by side</li>
-                <li>CSV export of raw rate points</li>
+                <li>80 benchmarks — 16 roles × 5 regions (Global · US · Europe · Asia · Latin America)</li>
+                <li>888 quote-verified rate points with verbatim quotes &amp; source URLs</li>
+                <li>157 source pages · junior / mid / senior medians · sample sizes</li>
+                <li>10-page 2026 report PDF + Benchmarks CSV + Rate Points CSV</li>
+                <li>Rate-Setting Workbook for Excel / Google Sheets + raw JSON snapshot</li>
+                <li>Personal &amp; commercial use · lifetime v1.x updates</li>
               </ul>
-              <button class="btn btn-primary btn-block" type="button" id="pro-cta">Unlock Pro — $9</button>
-              <p class="price-fine" id="pro-cta-note">Secure checkout by Polar · instant license key</p>
+              <button class="btn btn-gold btn-block btn-lg" type="button" id="pro-cta" data-open-modal>💳 Buy RateCheck Pro — $19 →</button>
+              <p class="price-fine" id="pro-cta-note">Secure checkout on Gumroad · instant download · $19 one-time</p>
             </article>
           </div>
         </div>
@@ -257,8 +265,8 @@
             <p>The snapshot is regenerated from Context.dev by a scheduled job (weekly, and on demand) and shows its update date on every page. Each source page is re-verified when the snapshot is rebuilt.</p>
           </details>
           <details class="faq">
-            <summary>What do I get for the $9 Pro unlock?</summary>
-            <p>Unlimited lookups, every source with its quote and verification status, the full rate-point table, printable PDF reports with a source appendix, role comparisons and CSV export. It is a single one-time payment — no subscription and no renewal.</p>
+            <summary>What do I get in the $19 RateCheck Pro pack?</summary>
+            <p>The complete 2026 benchmark pack as an instant ZIP from Gumroad: the 10-page report PDF, Benchmarks CSV (80 rows), Rate Points CSV (888 rows with verbatim quotes and source URLs), the Rate-Setting Workbook for Excel / Google Sheets (Lookup · Calculator · Benchmarks · Points · Sources tabs), the raw JSON snapshot and a README. One-time $19 — no subscription, lifetime v1.x updates. <a href="https://krypton756.gumroad.com/l/ratecheck-pro?wanted=true" target="_blank" rel="noopener">Buy RateCheck Pro — $19 →</a></p>
           </details>
           <details class="faq">
             <summary>Do you have UK, Australian or Canadian rate benchmarks?</summary>
@@ -310,36 +318,39 @@
     </div>
   </footer>
 
-  <!-- ============ UPGRADE / LICENSE MODAL ============ -->
+  <div class="buybar" role="region" aria-label="Buy RateCheck Pro">
+    <div class="buybar-text"><b>RateCheck Pro · $19</b>80 benchmarks · 888 rates · 157 sources · PDF + CSV + Excel</div>
+    <button class="btn btn-gold btn-sm" type="button" data-open-modal>💳 Buy Pro — $19 →</button>
+  </div>
+
+  <!-- ============ PURCHASE GUIDE MODAL ============ -->
   <div class="modal" id="upgrade-modal" hidden role="dialog" aria-modal="true" aria-labelledby="upgrade-title">
     <div class="modal-backdrop" data-close-modal></div>
-    <div class="modal-card" role="document">
+    <div class="modal-card modal-guide" role="document">
       <button class="modal-close" type="button" aria-label="Close" data-close-modal>×</button>
-      <p class="kicker">RateCheck Pro</p>
-      <h2 id="upgrade-title">Unlock every source, report &amp; lookup</h2>
-      <p class="modal-sub">One-time $9. No subscription. Unlocks this browser instantly with a license key.</p>
+      <p class="kicker">Purchase guide · one-time</p>
+      <h2 id="upgrade-title">RateCheck Pro — 2026 Freelance Rate Benchmark Pack</h2>
+      <p class="modal-sub">$19 one-time · instant ZIP download from Gumroad · no subscription</p>
       <ul class="feature-list compact">
-        <li>Unlimited lookups</li>
-        <li>All sources + quotes + verification</li>
-        <li>PDF reports &amp; CSV export</li>
-        <li>Compare up to 4 roles</li>
+        <li><b>80 benchmarks</b> — 16 roles × 5 regions (Global · US · Europe · Asia · Latin America)</li>
+        <li><b>888 quote-verified rate points</b> — verbatim quote + source URL for every point</li>
+        <li><b>157 source pages</b> · junior / mid / senior medians · sample sizes</li>
+        <li><b>10-page 2026 report PDF</b> + Benchmarks CSV + Rate Points CSV</li>
+        <li><b>Rate-Setting Workbook</b> (Excel / Google Sheets) + raw JSON snapshot</li>
+        <li>Personal &amp; commercial use · lifetime v1.x updates</li>
       </ul>
+      <div class="guide-steps">
+        <div><b><i>1</i>Click checkout</b>Gumroad's secure checkout opens with RateCheck Pro in the cart.</div>
+        <div><b><i>2</i>Pay once</b>Card or PayPal — $19, one time. Receipt arrives by email.</div>
+        <div><b><i>3</i>Download &amp; open</b>ZIP link on the receipt page and in your email — PDF report, 2 CSVs, Excel workbook, JSON.</div>
+      </div>
       <div class="modal-actions">
-        <a class="btn btn-primary btn-block" id="checkout-link" href="#" target="_blank" rel="noopener">Unlock Pro — $9</a>
-        <p class="price-fine" id="checkout-note"></p>
+        <a class="btn btn-gold btn-block btn-lg" id="checkout-link" href="https://krypton756.gumroad.com/l/ratecheck-pro?wanted=true" target="_blank" rel="noopener">Proceed to Gumroad Checkout — $19 →</a>
+        <p class="price-fine" id="checkout-note">Secure checkout on Gumroad · instant download · lifetime updates</p>
       </div>
-      <div class="modal-divider"><span>Already purchased?</span></div>
-      <form class="license-form" id="license-form" autocomplete="off">
-        <label for="license-input">License key</label>
-        <div class="license-row">
-          <input id="license-input" name="license" type="text" placeholder="Paste your Polar license key" required>
-          <button class="btn btn-ghost" type="submit" id="license-submit">Activate</button>
-        </div>
-        <p class="form-msg" id="license-msg" role="status"></p>
-      </form>
-      <div class="preview-box" id="preview-box" hidden>
-        <p><strong>Preview access.</strong> Checkout is not live yet. Enter <code id="preview-code-label">RATECHECK-PREVIEW</code> as the license key to explore Pro features now.</p>
-      </div>
+      <div class="modal-divider"><span>or</span></div>
+      <p class="guide-alt">Just want the free rate card? <a href="https://krypton756.gumroad.com/l/ratecheck-free" target="_blank" rel="noopener">Get RateCheck Free ($0+) →</a><br><span>Already bought RateCheck Pro? Your download link is in your Gumroad receipt email.</span></p>
+      <p class="guide-fine">Everything on this page (live lookups, all sources &amp; quotes, compare, CSV export, PDF report) is free to use right here. The $19 pack is the complete dataset to keep.</p>
     </div>
   </div>
 

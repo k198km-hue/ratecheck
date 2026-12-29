@@ -64,7 +64,10 @@
     try { if (obj) localStorage.setItem(PRO_STORE, JSON.stringify(obj)); else localStorage.removeItem(PRO_STORE); } catch (e) {}
     view.pro = obj;
   }
-  function isPro() { return !!view.pro; }
+  // The live lookup tool is free and fully open: unlimited lookups, all sources & quotes,
+  // compare, CSV export and the printable PDF report. RateCheck Pro ($19) is the downloadable
+  // 2026 benchmark pack sold on Gumroad — it is not an on-site licence.
+  function isPro() { return true; }
 
   function loadUsage() {
     try {
@@ -210,10 +213,9 @@
       btn.addEventListener("click", function () { go(btn.getAttribute("data-role"), btn.getAttribute("data-region")); });
     });
 
-    // pro cta notes
-    var hasCheckout = !!(CFG.polar && CFG.polar.checkoutUrl);
+    // pro cta note (static — checkout is the $19 Gumroad pack)
     var note = $("#pro-cta-note");
-    if (note) note.textContent = hasCheckout ? "Secure checkout by Polar · instant license key" : "Checkout opens soon · preview code available";
+    if (note) note.textContent = "Secure checkout on Gumroad · instant download · $19 one-time";
   }
 
   // ---------- search ----------
@@ -331,7 +333,7 @@
     var h = [];
 
     if (limited) {
-      h.push('<div class="limit-banner"><span>You have used all ' + FREE_DAILY_LIMIT + ' free lookups today. This view is read-only until tomorrow — or go Pro for unlimited lookups.</span><button class="btn btn-primary btn-sm" type="button" data-open-modal>Unlock Pro — $9</button></div>');
+      h.push('<div class="limit-banner"><span>Today’s free lookups are done — the live lookups are free again tomorrow. Want the whole dataset to keep?</span><button class="btn btn-gold btn-sm" type="button" data-open-modal>💳 Buy RateCheck Pro — $19</button></div>');
     }
 
     // header
@@ -463,10 +465,10 @@
       '<button type="button" class="btn btn-primary" id="btn-report">' + (pro ? "Download PDF report" : "PDF report · Pro") + "</button>" +
       '<button type="button" class="btn btn-ghost" id="btn-copy">Copy summary</button>' +
       '<button type="button" class="btn btn-ghost" id="btn-csv"' + (pro ? "" : ' data-open-modal') + ">" + (pro ? "Export CSV" : "CSV · Pro") + "</button>" +
-      '<span class="usage-note">' + (pro ? "Pro · unlimited lookups" : "Free lookups left today: <b>" + freeRemaining() + "</b> of " + FREE_DAILY_LIMIT) + "</span></div>");
+      '<span class="usage-note">Free live tool · all sources &amp; quotes · unlimited lookups</span></div>');
 
     // compare panel
-    h.push('<section class="panel compare-panel"><div class="panel-head"><h2>Compare roles <span class="badge badge-pro">Pro</span></h2><span class="sub">Up to 4 roles in ' + esc(region.name) + "</span></div>");
+    h.push('<section class="panel compare-panel"><div class="panel-head"><h2>Compare roles</h2><span class="sub">Up to 4 roles in ' + esc(region.name) + "</span></div>");
     if (pro) {
       h.push('<div class="compare-add"><label class="sr-only" for="compare-select">Add a role to compare</label><select id="compare-select"><option value="">Add a role…</option>' +
         ROLES.filter(function (r) { return r.slug !== roleSlug && view.compare.indexOf(r.slug) < 0; }).map(function (r) { return '<option value="' + esc(r.slug) + '">' + esc(r.name) + "</option>"; }).join("") + "</select></div>");
@@ -477,7 +479,7 @@
         return '<div class="compare-col"><h4>' + esc(r.name) + '</h4><div class="c-med">' + fmtUsd(cs.median) + '/hr</div><div class="c-meta">Range ' + fmtUsd(cs.p25) + "–" + fmtUsd(cs.p75) + " · n=" + cs.n + "</div></div>";
       }).join("") + "</div>");
     } else {
-      h.push('<div class="locked" style="min-height:96px"><div class="locked-blur compare-grid"><div class="compare-col"><h4>Video Editor</h4><div class="c-med">$0/hr</div></div><div class="compare-col"><h4>UI/UX Designer</h4><div class="c-med">$0/hr</div></div><div class="compare-col"><h4>Copywriter</h4><div class="c-med">$0/hr</div></div></div><div class="lock-overlay"><div class="lock-box"><p><strong>Compare up to 4 roles side by side</strong> — median, range and sample size in one table.</p><button class="btn btn-primary btn-sm" type="button" data-open-modal>Unlock Pro — $9</button></div></div></div>');
+      h.push('<div class="locked" style="min-height:96px"><div class="locked-blur compare-grid"><div class="compare-col"><h4>Video Editor</h4><div class="c-med">$0/hr</div></div><div class="compare-col"><h4>UI/UX Designer</h4><div class="c-med">$0/hr</div></div><div class="compare-col"><h4>Copywriter</h4><div class="c-med">$0/hr</div></div></div><div class="lock-overlay"><div class="lock-box"><p><strong>Compare up to 4 roles side by side</strong> — median, range and sample size in one table.</p><button class="btn btn-gold btn-sm" type="button" data-open-modal>💳 Buy RateCheck Pro — $19</button></div></div></div>');
     }
     h.push("</section>");
 
@@ -527,7 +529,7 @@
       '<div class="mock-item"><div class="mock-title">Hidden source</div><blockquote class="mock-quote">“The median freelance rate is $000/hour, with a typical range of $000–$000.”</blockquote></div>' +
       '<div class="mock-item"><div class="mock-title">Hidden source</div><blockquote class="mock-quote">“Senior freelancers charge $000 to $000 per hour in this market.”</blockquote></div></div>' +
       '<div class="lock-overlay"><div class="lock-box"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10" stroke="currentColor" stroke-width="1.8"/></svg>' +
-      '<p><strong>' + esc(text) + "</strong></p><button class=\"btn btn-primary btn-sm\" type=\"button\" data-open-modal>Unlock Pro — $9</button></div></div></div>";
+      '<p><strong>' + esc(text) + "</strong></p><button class=\"btn btn-gold btn-sm\" type=\"button\" data-open-modal>💳 Buy RateCheck Pro — $19</button></div></div></div>";
   }
 
   function bindResultControls(roleSlug, regionCode) {
@@ -602,106 +604,37 @@
     toast("CSV exported");
   }
 
-  // ---------- modal / pro ----------
+  // ---------- purchase guide modal (RateCheck Pro $19 · Gumroad) ----------
   function openModal() {
     var modal = $("#upgrade-modal");
-    renderModalState();
+    if (!modal) return;
     modal.hidden = false;
     document.body.style.overflow = "hidden";
-    var first = modal.querySelector("input:not([hidden])");
-    if (first) setTimeout(function () { first.focus(); }, 60);
+    var link = $("#checkout-link");
+    if (link) setTimeout(function () { try { link.focus(); } catch (e) {} }, 60);
   }
   function closeModal() {
-    $("#upgrade-modal").hidden = true;
+    var modal = $("#upgrade-modal");
+    if (modal) modal.hidden = true;
     document.body.style.overflow = "";
-  }
-  function renderModalState() {
-    var pro = isPro();
-    var checkout = (CFG.polar && CFG.polar.checkoutUrl) || "";
-    var link = $("#checkout-link"), note = $("#checkout-note");
-    var title = $("#upgrade-title"), sub = $(".modal-sub");
-    if (pro) {
-      title.textContent = "RateCheck Pro is active";
-      sub.textContent = "This browser is unlocked" + (view.pro.kind === "preview" ? " with a preview code." : " with a license key.") + " — unlimited lookups, all sources, PDF reports and CSV export.";
-      link.textContent = "Back to benchmarks"; link.removeAttribute("target"); link.href = "#/"; link.onclick = function (ev) { ev.preventDefault(); closeModal(); };
-      note.textContent = "";
-      $("#license-form").hidden = true;
-      $("#preview-box").hidden = true;
-      if (!$("#remove-pro")) {
-        var btn = document.createElement("button");
-        btn.id = "remove-pro"; btn.type = "button"; btn.className = "btn btn-ghost btn-block"; btn.style.marginTop = "10px";
-        btn.textContent = "Remove license from this browser";
-        btn.addEventListener("click", function () { savePro(null); closeModal(); route(); toast("Pro removed from this browser"); });
-        link.parentNode.appendChild(btn);
-      } else { $("#remove-pro").hidden = false; }
-      return;
-    }
-    var rm = $("#remove-pro"); if (rm) rm.hidden = true;
-    title.textContent = "Unlock every source, report & lookup";
-    sub.textContent = "One-time $9. No subscription. Unlocks this browser instantly with a license key.";
-    $("#license-form").hidden = false;
-    if (checkout) {
-      link.textContent = "Unlock Pro — $9";
-      link.href = checkout; link.target = "_blank"; link.onclick = null;
-      link.classList.remove("is-disabled");
-      note.textContent = "Secure checkout by Polar · you'll get a license key after payment";
-    } else {
-      link.textContent = "Checkout opens soon";
-      link.href = "#"; link.removeAttribute("target");
-      link.onclick = function (ev) { ev.preventDefault(); toast("Polar checkout link is not connected yet"); };
-      note.textContent = "Polar checkout will be connected here once account verification completes.";
-    }
-    var previewCode = (CFG.previewCode || "").trim();
-    var pbox = $("#preview-box");
-    if (previewCode) {
-      pbox.hidden = false;
-      $("#preview-code-label").textContent = previewCode;
-    } else { pbox.hidden = true; }
   }
 
   function bindModal() {
     $all("[data-close-modal]").forEach(function (el) { el.addEventListener("click", closeModal); });
-    document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && !$("#upgrade-modal").hidden) closeModal(); });
-    $("#license-form").addEventListener("submit", function (ev) {
-      ev.preventDefault();
-      var key = $("#license-input").value.trim();
-      var msg = $("#license-msg");
-      if (!key) { msg.textContent = "Paste your license key first."; msg.className = "form-msg err"; return; }
-      var previewCode = (CFG.previewCode || "").trim();
-      if (previewCode && key.toUpperCase() === previewCode.toUpperCase()) {
-        savePro({ kind: "preview", key: key, since: new Date().toISOString() });
-        msg.textContent = "Preview access unlocked on this browser."; msg.className = "form-msg ok";
-        renderModalState(); route(); toast("Pro preview unlocked");
-        return;
-      }
-      var orgId = (CFG.polar && CFG.polar.organizationId) || "";
-      if (!orgId) {
-        msg.textContent = "License activation is not connected yet. Checkout is still opening."; msg.className = "form-msg err";
-        return;
-      }
-      msg.textContent = "Checking license key with Polar…"; msg.className = "form-msg";
-      var payload = { key: key, organization_id: orgId };
-      if (CFG.polar.benefitId) payload.benefit_id = CFG.polar.benefitId;
-      fetch(LICENSE_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) })
-        .then(function (r) { if (!r.ok) throw new Error("invalid"); return r.json(); })
-        .then(function (data) {
-          if (data && data.status && data.status !== "granted") throw new Error("invalid");
-          savePro({ kind: "license", key: key, since: new Date().toISOString() });
-          msg.textContent = "License activated — welcome to RateCheck Pro."; msg.className = "form-msg ok";
-          renderModalState(); route(); toast("Pro unlocked");
-        })
-        .catch(function () {
-          msg.textContent = "That key could not be validated. Check the key or contact " + (CFG.contactEmail || "support") + "."; msg.className = "form-msg err";
-        });
+    document.addEventListener("keydown", function (ev) { var m = $("#upgrade-modal"); if (ev.key === "Escape" && m && !m.hidden) closeModal(); });
+    // one delegated handler covers static and re-rendered [data-open-modal] buttons
+    document.addEventListener("click", function (ev) {
+      var t = ev.target && ev.target.closest ? ev.target.closest("[data-open-modal]") : null;
+      if (t) { ev.preventDefault(); openModal(); }
     });
+    var link = $("#checkout-link");
+    if (link) link.addEventListener("click", function () { toast("Opening secure Gumroad checkout — $19"); });
   }
 
   // ---------- boot ----------
   function init() {
     view.pro = loadPro();
     view.usage = loadUsage();
-    if ($("#nav-pro")) $("#nav-pro").addEventListener("click", openModal);
-    if ($("#pro-cta")) $("#pro-cta").addEventListener("click", openModal);
     bindModal();
 
     fetch("data/benchmarks.json")
