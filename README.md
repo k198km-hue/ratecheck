@@ -26,8 +26,9 @@ Context.dev API  ──►  pipeline/collect.py  ──►  data/snapshot/benchm
 
 - Every request goes through `pipeline/contextdev.py` (`POST /v1/web/answers`, `POST /v1/web/scrape`, `GET /v1/org/usage`).
 - `data/collection_log.json` records each run: answer/scrape request counts, credit usage, remaining balance, response `request_id`s and resulting point/verified/source counts.
-- Latest snapshot (`data/snapshot/benchmarks.json` → `meta`): 16 roles · 5 regions · 80 benchmarks · 883 rate points · 828 quote-verified · 163 unique source pages · generated 2026-12-29 11:40 KST.
-- Context.dev credits: started 21,000 → 19,715 after the build (1,285 used for collection, verification and pilot tests).
+- Latest snapshot (`data/snapshot/benchmarks.json` → `meta`): 16 roles · 5 regions · 80 benchmarks · 888 rate points · 838 quote-verified · 157 unique source pages · generated 2026-12-29 11:54 KST.
+- Context.dev credits: started 21,000 → 18,550 after build + one full CI refresh (2,450 used: local collection, pilot tests and the GitHub Actions `refresh.yml` run of 101 Answer queries + 157 scrape verifications = 1,167 credits).
+- The `Weekly Context.dev data refresh` workflow was executed end-to-end on GitHub Actions on 2026-12-29 (run 52435756629): it collected 101 answers + verified 157 source pages with the `CONTEXT_DEV_API_KEY` repository secret, committed the new snapshot and redeployed Pages (80 benchmarks · 888 points · 838 verified · 157 sources · 11:54 KST).
 - Raw API responses (full page text) are cached under `data/raw/` and are git-ignored; only the distilled snapshot is published.
 
 ---
