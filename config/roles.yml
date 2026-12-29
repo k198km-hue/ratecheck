@@ -1,0 +1,98 @@
+# RateCheck seed roles — every role is collected for every region in regions.yml.
+roles:
+  - slug: react-developer
+    name: React Developer
+    category: Web Development
+    query: React developer
+    aliases: [react, reactjs, react.js, react dev, frontend react, front end developer]
+    blurb: Front-end specialists building user interfaces with React and Next.js.
+  - slug: python-developer
+    name: Python Developer
+    category: Web Development
+    query: Python developer
+    aliases: [python, django, flask, fastapi, backend python]
+    blurb: Backend, automation and API work in Python, Django and FastAPI.
+  - slug: wordpress-developer
+    name: WordPress Developer
+    category: Web Development
+    query: WordPress developer
+    aliases: [wordpress, woocommerce, elementor, wp developer]
+    blurb: Theme, plugin and WooCommerce builds for WordPress sites.
+  - slug: shopify-developer
+    name: Shopify Developer
+    category: Web Development
+    query: Shopify developer
+    aliases: [shopify, shopify expert, liquid developer, ecommerce developer]
+    blurb: Theme customization, apps and conversion work on Shopify stores.
+  - slug: mobile-app-developer
+    name: Mobile App Developer
+    category: Mobile
+    query: mobile app developer Flutter React Native iOS Android
+    aliases: [flutter, react native, ios developer, android developer, app developer, mobile developer]
+    blurb: Flutter, React Native and native iOS/Android app development.
+  - slug: devops-engineer
+    name: DevOps Engineer
+    category: Cloud & Infrastructure
+    query: DevOps engineer
+    aliases: [devops, aws, kubernetes, sre, cloud engineer, infrastructure]
+    blurb: CI/CD, cloud infrastructure, Kubernetes and reliability engineering.
+  - slug: ai-ml-engineer
+    name: AI / ML Engineer
+    category: Data & AI
+    query: AI machine learning engineer
+    aliases: [ai engineer, machine learning engineer, ml engineer, llm engineer, ai developer, ai automation]
+    blurb: Machine learning, LLM and AI automation projects.
+  - slug: data-analyst
+    name: Data Analyst
+    category: Data & AI
+    query: data analyst
+    aliases: [data analyst, business analyst, power bi, tableau, analytics]
+    blurb: Dashboards, reporting and SQL analysis for business decisions.
+  - slug: ui-ux-designer
+    name: UI/UX Designer
+    category: Design
+    query: UI/UX designer
+    aliases: [ui designer, ux designer, product designer, ui/ux, web designer]
+    blurb: Product and interface design, from research to polished screens.
+  - slug: graphic-designer
+    name: Graphic Designer
+    category: Design
+    query: graphic designer
+    aliases: [graphic design, brand designer, logo designer, illustrator, branding]
+    blurb: Brand identity, social assets and print-ready design.
+  - slug: video-editor
+    name: Video Editor
+    category: Media
+    query: video editor
+    aliases: [video editing, video editor, youtube editor, short form editor, reels editor]
+    blurb: Long-form and short-form editing for YouTube, ads and social.
+  - slug: motion-designer
+    name: Motion Designer
+    category: Media
+    query: motion designer 2D animator
+    aliases: [motion graphics, animator, 2d animation, after effects, motion designer]
+    blurb: Motion graphics and 2D animation for explainers, ads and brands.
+  - slug: copywriter
+    name: Copywriter
+    category: Writing
+    query: copywriter
+    aliases: [copywriting, content writer, seo writer, sales copy, content writer]
+    blurb: Sales pages, email sequences, ads and long-form content.
+  - slug: seo-specialist
+    name: SEO Specialist
+    category: Marketing
+    query: SEO specialist consultant
+    aliases: [seo, seo consultant, search engine optimization, technical seo, link building]
+    blurb: Technical SEO, content strategy and search visibility.
+  - slug: digital-marketing-specialist
+    name: Digital Marketing Specialist
+    category: Marketing
+    query: digital marketing specialist paid ads
+    aliases: [digital marketing, paid ads, google ads, meta ads, performance marketer, ppc]
+    blurb: Paid acquisition, funnels and campaign management.
+  - slug: virtual-assistant
+    name: Virtual Assistant
+    category: Admin & Ops
+    query: virtual assistant
+    aliases: [virtual assistant, va, executive assistant, admin assistant, operations assistant]
+    blurb: Inbox, calendar, research and operations support.

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RateCheck Report</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/report.css">
+</head>
+<body class="report-body">
+  <div class="report-toolbar no-print">
+    <a class="btn btn-ghost btn-sm" href="#" id="back-link">← Back to results</a>
+    <div class="report-toolbar-actions">
+      <span class="badge badge-pro">RateCheck Pro</span>
+      <button class="btn btn-primary btn-sm" type="button" id="print-btn">Print / Save as PDF</button>
+    </div>
+  </div>
+
+  <div class="report-lock no-print" id="report-lock" hidden>
+    <div class="report-lock-card">
+      <p class="kicker">RateCheck Pro</p>
+      <h1>This PDF report is a Pro feature</h1>
+      <p>Pro unlocks print-ready rate reports with the full source appendix, quotes and verification scores — one-time $9, no subscription.</p>
+      <a class="btn btn-primary" href="index.html">Back to RateCheck</a>
+    </div>
+  </div>
+
+  <article class="report-sheet" id="report-sheet" hidden></article>
+
+  <noscript><p style="padding:24px">This report needs JavaScript.</p></noscript>
+  <script src="config.js"></script>
+  <script src="js/report.js"></script>
+</body>
+</html>

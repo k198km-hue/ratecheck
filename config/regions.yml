@@ -1,0 +1,109 @@
+# Regions RateCheck benchmarks are collected for.
+# `match` is a list of case-insensitive regexes tested against the region label of every extracted rate point.
+# Region "global" accepts every point for the role (it is computed as the union across all regions).
+regions:
+  - code: global
+    name: Worldwide (remote)
+    short: Global
+    query_phrase: worldwide (remote)
+    match: []
+  - code: united-states
+    name: United States
+    short: US
+    query_phrase: the United States
+    match:
+      - '\bunited states\b'
+      - '\busa\b'
+      - '\bu\.?s\.?a?\.?\b'
+      - '\bsilicon valley\b'
+      - '\bnew york\b'
+      - '\bnyc\b'
+      - '\bsan francisco\b'
+      - '\bcalifornia\b'
+      - '\btexas\b'
+      - '\baustin\b'
+      - '\bchicago\b'
+      - '\bseattle\b'
+      - '\bboston\b'
+      - '\bflorida\b'
+      - '\bwashington\b'
+      - '\bnorth america\b'
+      - '\bus[- ]remote\b'
+      - '\bus[- ]based\b'
+      - '\bnationwide\b'
+  - code: europe
+    name: Europe (UK & EU)
+    short: Europe
+    query_phrase: Europe (including the United Kingdom)
+    match:
+      - '\beurope\b'
+      - '\beuropean\b'
+      - '\beastern europe\b'
+      - '\bwestern europe\b'
+      - '\bunited kingdom\b'
+      - '\buk\b'
+      - '\bbritain\b'
+      - '\bengland\b'
+      - '\blondon\b'
+      - '\bgermany\b'
+      - '\bfrance\b'
+      - '\bnetherlands\b'
+      - '\bspain\b'
+      - '\bitaly\b'
+      - '\bpoland\b'
+      - '\bportugal\b'
+      - '\bsweden\b'
+      - '\bswitzerland\b'
+      - '\bireland\b'
+      - '\bnordic'
+      - '\bdenmark\b'
+      - '\bnorway\b'
+      - '\bfinland\b'
+      - '\bbelgium\b'
+      - '\baustria\b'
+      - '\bczech'
+      - '\bromania\b'
+      - '\bukraine\b'
+      - '\beu\b'
+  - code: asia
+    name: Asia
+    short: Asia
+    query_phrase: Asia (India, the Philippines, Southeast Asia and East Asia)
+    match:
+      - '\basia\b'
+      - '\basian\b'
+      - '\bindia\b'
+      - '\bphilippines\b'
+      - '\bpakistan\b'
+      - '\bvietnam\b'
+      - '\bchina\b'
+      - '\bjapan\b'
+      - '\bsouth korea\b'
+      - '\bkorea\b'
+      - '\bsingapore\b'
+      - '\bindonesia\b'
+      - '\bmalaysia\b'
+      - '\bthailand\b'
+      - '\bbangladesh\b'
+      - '\bsri lanka\b'
+      - '\btaiwan\b'
+      - '\bhong kong\b'
+      - '\bnepal\b'
+  - code: latin-america
+    name: Latin America
+    short: LatAm
+    query_phrase: Latin America (Brazil, Mexico, Argentina, Colombia, Chile and the rest of the region)
+    match:
+      - '\blatin america\b'
+      - '\blatam\b'
+      - '\bbrazil\b'
+      - '\bargentina\b'
+      - '\bmexico\b'
+      - '\bcolombia\b'
+      - '\bchile\b'
+      - '\bperu\b'
+      - '\bvenezuela\b'
+      - '\becuador\b'
+      - '\buruguay\b'
+      - '\bcentral america\b'
+      - '\bsouth america\b'

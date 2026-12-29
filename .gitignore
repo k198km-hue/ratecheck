@@ -1,0 +1,22 @@
+# local env / secrets
+.env
+.env.*
+*.log
+
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Raw Context.dev responses (full source page text + request metadata).
+# Never committed: the public site only receives the distilled snapshot.
+data/raw/
+data/snapshot/partial/
+
+# Build output (GitHub Actions builds dist/ and deploys it to Pages)
+dist/
+
+# QA artifacts (screenshots, PDFs, exported CSVs) stay local
+qa/
+browser/

@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>RateCheck — Live Freelance Rate Benchmarks</title>
+  <meta name="description" content="Know what freelancers really charge. RateCheck turns live public rate data into clear hourly benchmarks — median, typical range and the verified sources behind every number.">
+  <meta name="theme-color" content="#070b14">
+  <meta property="og:title" content="RateCheck — Live Freelance Rate Benchmarks">
+  <meta property="og:description" content="Median, typical range and verified sources for freelance rates across 16 roles and 5 regions. Powered by live web data from Context.dev.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="__SITE_URL__/">
+  <meta property="og:image" content="__SITE_URL__/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="nav" id="top">
+    <div class="nav-inner container">
+      <a class="brand" href="#/" aria-label="RateCheck home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="30" height="30" fill="none"><rect width="32" height="32" rx="9" fill="url(#g1)"/><path d="M9 22V10m0 6h7m0 6V16m0 0h7" stroke="#06101c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="g1" x1="0" y1="0" x2="32" y2="32"><stop stop-color="#7ff0b6"/><stop offset="1" stop-color="#57c7ff"/></linearGradient></defs></svg>
+        </span>
+        <span class="brand-name">Rate<span>Check</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="#coverage">Benchmarks</a>
+        <a href="#how">How it works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav-actions">
+        <span class="pill pill-live" id="nav-updated" title="Snapshot date">Live data</span>
+        <button class="btn btn-ghost btn-sm" id="nav-pro" type="button">Pro · $9</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ LANDING VIEW ============ -->
+    <div id="view-home">
+
+      <section class="hero">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="dot"></span> Live freelance rate benchmarks · updated <span id="hero-date">__DATE__</span></p>
+            <h1>Know what freelancers <em>really</em> charge.</h1>
+            <p class="lede">RateCheck turns live public rate data into clear hourly benchmarks: the median, the typical range, and the verified sources behind every number — for 16 roles across 5 regions.</p>
+          </div>
+
+          <form class="search-card" id="search-form" autocomplete="off" novalidate>
+            <div class="search-grid">
+              <div class="field field-role">
+                <label for="role-input">Role or skill</label>
+                <div class="combo">
+                  <input id="role-input" name="role" type="text" list="role-list" placeholder="e.g. React developer, video editor…" aria-describedby="role-hint" required>
+                  <datalist id="role-list"></datalist>
+                </div>
+              </div>
+              <div class="field">
+                <label for="region-select">Region</label>
+                <select id="region-select" name="region"></select>
+              </div>
+              <div class="field">
+                <label for="seniority-select">Level</label>
+                <select id="seniority-select" name="seniority">
+                  <option value="all">All levels</option>
+                  <option value="junior">Junior</option>
+                  <option value="mid">Mid-level</option>
+                  <option value="senior">Senior</option>
+                </select>
+              </div>
+              <div class="field field-submit">
+                <label class="sr-only" for="search-submit">Check rates</label>
+                <button class="btn btn-primary btn-lg" id="search-submit" type="submit">
+                  Check rates
+                  <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true"><path d="M4 10h12m0 0-5-5m5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+              </div>
+            </div>
+            <p class="search-hint" id="role-hint">Type any role — try <button type="button" class="chip-link" data-try="react-developer">React developer</button>, <button type="button" class="chip-link" data-try="video-editor">video editor</button> or <button type="button" class="chip-link" data-try="ai-ml-engineer">AI engineer</button>.</p>
+          </form>
+
+          <dl class="stat-strip" id="stat-strip">
+            <div><dt>Rate points</dt><dd id="stat-points">__STAT_POINTS__</dd></div>
+            <div><dt>Verified quotes</dt><dd id="stat-verified">__STAT_VERIFIED__</dd></div>
+            <div><dt>Sources checked</dt><dd id="stat-sources">__STAT_SOURCES__</dd></div>
+            <div><dt>Benchmarks</dt><dd id="stat-benchmarks">__STAT_BENCHMARKS__</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="section" id="popular">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="kicker">Trending benchmarks</p>
+              <h2>Start with a popular role</h2>
+            </div>
+            <a class="link-arrow" href="#coverage">See all 16 roles <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="pop-grid" id="popular-grid"></div>
+        </div>
+      </section>
+
+      <section class="section" id="how">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="kicker">How RateCheck works</p>
+              <h2>Live web data, turned into a number you can use</h2>
+            </div>
+          </div>
+          <div class="steps">
+            <article class="step">
+              <span class="step-num">01</span>
+              <h3>Pick a role &amp; region</h3>
+              <p>Choose from 16 freelance roles and 5 markets — or type a skill and we match it to the closest benchmark.</p>
+            </article>
+            <article class="step">
+              <span class="step-num">02</span>
+              <h3>We read the live web</h3>
+              <p>Our pipeline queries <strong>Context.dev</strong> for recent rate guides, surveys and marketplace data, extracts every stated rate with its quote, then re-opens each source page to verify the quote really is there.</p>
+            </article>
+            <article class="step">
+              <span class="step-num">03</span>
+              <h3>Get median, range &amp; sources</h3>
+              <p>You see the median hourly rate, the typical range (25th–75th percentile), sample size and the sources — and can export a print-ready PDF report.</p>
+            </article>
+          </div>
+          <div class="integrity-card">
+            <div class="integrity-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none"><path d="M12 3 4.5 6v5.3c0 4.6 3.1 8.4 7.5 9.7 4.4-1.3 7.5-5.1 7.5-9.7V6L12 3Z" stroke="currentColor" stroke-width="1.8"/><path d="m8.8 12.2 2.2 2.2 4.3-4.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div>
+              <h3>Quote-verified, not scraped blindly</h3>
+              <p id="integrity-text">__STAT_VERIFIED__ of __STAT_POINTS__ collected rate points passed quote verification on the original source page. Points that could not be re-verified are marked and kept out of the headline numbers unless a benchmark is thin.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="coverage">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="kicker">Coverage</p>
+              <h2>Every role, every region</h2>
+              <p class="section-sub">Median hourly rate in USD. Tap a cell to open the full benchmark.</p>
+            </div>
+          </div>
+          <div class="matrix-wrap">
+            <table class="matrix" id="coverage-matrix" aria-label="Median hourly rates by role and region"></table>
+          </div>
+          <p class="table-note">Values marked <b>*</b> are based on fewer than 3 rate points — directional only. Dashes mean the live web had too few rate points for that combination at the last refresh; “—” is not zero, just not enough data yet.</p>
+        </div>
+      </section>
+
+      <section class="section" id="pricing">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="kicker">Pricing</p>
+              <h2>Free to check. $9 to go pro — once.</h2>
+              <p class="section-sub">No subscription. No account required for the free tier.</p>
+            </div>
+          </div>
+          <div class="price-grid">
+            <article class="price-card">
+              <h3>Free</h3>
+              <p class="price"><span>$</span>0</p>
+              <p class="price-note">Forever · no sign-up</p>
+              <ul class="feature-list">
+                <li>5 benchmark lookups per day</li>
+                <li>Median hourly rate &amp; typical range</li>
+                <li>Sample size and top 3 sources</li>
+                <li>Region &amp; seniority filters</li>
+                <li>Copy a plain-text rate summary</li>
+              </ul>
+              <button class="btn btn-ghost btn-block" type="button" id="free-cta">Search a role</button>
+            </article>
+            <article class="price-card price-pro">
+              <div class="price-badge">Pro</div>
+              <h3>RateCheck Pro</h3>
+              <p class="price"><span>$</span>9 <small>one-time</small></p>
+              <p class="price-note">Lifetime access · no renewal</p>
+              <ul class="feature-list">
+                <li>Unlimited benchmark lookups</li>
+                <li>Every source, quote &amp; verification status</li>
+                <li>Full rate-point table with seniority &amp; region</li>
+                <li>Print-ready PDF reports (full source appendix)</li>
+                <li>Role comparison up to 4 roles side by side</li>
+                <li>CSV export of raw rate points</li>
+              </ul>
+              <button class="btn btn-primary btn-block" type="button" id="pro-cta">Unlock Pro — $9</button>
+              <p class="price-fine" id="pro-cta-note">Secure checkout by Polar · instant license key</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="faq">
+        <div class="container narrow">
+          <div class="section-head">
+            <div>
+              <p class="kicker">FAQ</p>
+              <h2>Questions, answered</h2>
+            </div>
+          </div>
+          <details class="faq" open>
+            <summary>Where does the rate data come from?</summary>
+            <p>Each benchmark is built from recent public sources on the open web — freelance rate guides, surveys, marketplace rate pages and job posts with stated pay. The pipeline searches the live web with <a href="https://www.context.dev/" rel="noopener" target="_blank">Context.dev</a>, extracts every stated hourly rate together with a verbatim quote, and then re-reads the source page to confirm the quote appears there.</p>
+          </details>
+          <details class="faq">
+            <summary>How is the median and typical range calculated?</summary>
+            <p>Every verified rate point counts once. A stated range becomes its midpoint; a single stated typical/median rate is used as-is. The median is the 50th percentile of those points and the typical range runs from the 25th to the 75th percentile (linear interpolation). We do not weight markets by size, so a “Worldwide” benchmark is a median across published points, not a global market average.</p>
+          </details>
+          <details class="faq">
+            <summary>How fresh is the data?</summary>
+            <p>The snapshot is regenerated from Context.dev by a scheduled job (weekly, and on demand) and shows its update date on every page. Each source page is re-verified when the snapshot is rebuilt.</p>
+          </details>
+          <details class="faq">
+            <summary>What do I get for the $9 Pro unlock?</summary>
+            <p>Unlimited lookups, every source with its quote and verification status, the full rate-point table, printable PDF reports with a source appendix, role comparisons and CSV export. It is a single one-time payment — no subscription and no renewal.</p>
+          </details>
+          <details class="faq">
+            <summary>Should I treat these numbers as advice?</summary>
+            <p>RateCheck is a research tool, not financial or legal advice. Use the benchmark as a starting point together with your own skills, scope and client context. See <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy</a>.</p>
+          </details>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ RESULT VIEW ============ -->
+    <div id="view-result" hidden>
+      <div class="container result-wrap">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href="#/">Home</a><span aria-hidden="true">/</span>
+          <span id="crumb-role">Role</span><span aria-hidden="true">/</span>
+          <span id="crumb-region">Region</span>
+        </nav>
+
+        <div id="result-body" aria-live="polite"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="#/" aria-label="RateCheck home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="26" height="26" fill="none"><rect width="32" height="32" rx="9" fill="url(#g2)"/><path d="M9 22V10m0 6h7m0 6V16m0 0h7" stroke="#06101c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="g2" x1="0" y1="0" x2="32" y2="32"><stop stop-color="#7ff0b6"/><stop offset="1" stop-color="#57c7ff"/></linearGradient></defs></svg>
+          </span>
+          <span class="brand-name">Rate<span>Check</span></span>
+        </a>
+        <p>Live freelance rate benchmarks from the public web.<br>Data via <a href="https://www.context.dev/" rel="noopener" target="_blank">Context.dev</a> · snapshot <span id="footer-date">__DATE__</span></p>
+      </div>
+      <div class="footer-links">
+        <a href="#coverage">Benchmarks</a>
+        <a href="#pricing">Pricing</a>
+        <a href="terms.html">Terms</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="mailto:__CONTACT_EMAIL__">__CONTACT_EMAIL__</a>
+      </div>
+    </div>
+    <div class="container fineprint">
+      <p>RateCheck is a research tool, not financial or legal advice. Rates are estimates built from public postings and rate guides and vary with scope, seniority and client. © 2026 Ivy Studio.</p>
+    </div>
+  </footer>
+
+  <!-- ============ UPGRADE / LICENSE MODAL ============ -->
+  <div class="modal" id="upgrade-modal" hidden role="dialog" aria-modal="true" aria-labelledby="upgrade-title">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-card" role="document">
+      <button class="modal-close" type="button" aria-label="Close" data-close-modal>×</button>
+      <p class="kicker">RateCheck Pro</p>
+      <h2 id="upgrade-title">Unlock every source, report &amp; lookup</h2>
+      <p class="modal-sub">One-time $9. No subscription. Unlocks this browser instantly with a license key.</p>
+      <ul class="feature-list compact">
+        <li>Unlimited lookups</li>
+        <li>All sources + quotes + verification</li>
+        <li>PDF reports &amp; CSV export</li>
+        <li>Compare up to 4 roles</li>
+      </ul>
+      <div class="modal-actions">
+        <a class="btn btn-primary btn-block" id="checkout-link" href="#" target="_blank" rel="noopener">Unlock Pro — $9</a>
+        <p class="price-fine" id="checkout-note"></p>
+      </div>
+      <div class="modal-divider"><span>Already purchased?</span></div>
+      <form class="license-form" id="license-form" autocomplete="off">
+        <label for="license-input">License key</label>
+        <div class="license-row">
+          <input id="license-input" name="license" type="text" placeholder="Paste your Polar license key" required>
+          <button class="btn btn-ghost" type="submit" id="license-submit">Activate</button>
+        </div>
+        <p class="form-msg" id="license-msg" role="status"></p>
+      </form>
+      <div class="preview-box" id="preview-box" hidden>
+        <p><strong>Preview access.</strong> Checkout is not live yet. Enter <code id="preview-code-label">RATECHECK-PREVIEW</code> as the license key to explore Pro features now.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <noscript><div class="noscript">RateCheck needs JavaScript to load the benchmark snapshot and render results.</div></noscript>
+  <script src="config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+/* RateCheck printable report */
+body.report-body { background: #0a1020; color: #101828; }
+.report-toolbar { position: sticky; top: 0; z-index: 10; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 22px; background: rgba(7, 11, 20, 0.92); border-bottom: 1px solid rgba(255, 255, 255, 0.12); backdrop-filter: blur(8px); }
+.report-toolbar .btn-ghost { color: #eef2f8; border-color: rgba(255,255,255,0.2); background: rgba(255,255,255,0.05); }
+.report-toolbar-actions { display: flex; align-items: center; gap: 10px; }
+
+.report-lock { display: grid; place-items: center; min-height: 70vh; padding: 30px; }
+.report-lock-card { max-width: 520px; background: #101a2d; color: #eef2f8; border: 1px solid rgba(255,255,255,0.14); border-radius: 22px; padding: 32px; text-align: center; }
+.report-lock-card h1 { font-size: 1.6rem; margin-bottom: 10px; }
+.report-lock-card p { color: #9aa6ba; margin-bottom: 18px; }
+
+.report-sheet {
+  width: min(100% - 36px, 820px); margin: 26px auto 60px; background: #ffffff; color: #101828;
+  padding: 46px 52px 54px; border-radius: 6px; box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+  font-size: 12.5px; line-height: 1.55; position: relative;
+}
+.report-sheet h1 { font-size: 26px; letter-spacing: -0.02em; color: #0b1220; margin: 0 0 4px; }
+.report-sheet h2 { font-size: 14.5px; letter-spacing: 0.02em; color: #0b1220; margin: 26px 0 10px; padding-bottom: 5px; border-bottom: 1.5px solid #e4e7ec; text-transform: uppercase; }
+.report-sheet h3 { font-size: 12px; margin: 0; }
+.report-sheet p { margin: 0 0 8px; }
+.rp-head { display: flex; justify-content: space-between; gap: 20px; align-items: flex-start; border-bottom: 2px solid #0b1220; padding-bottom: 18px; }
+.rp-brand { display: flex; align-items: center; gap: 9px; font-weight: 800; font-size: 15px; letter-spacing: -0.02em; }
+.rp-brand .mark { width: 26px; height: 26px; border-radius: 8px; background: linear-gradient(120deg, #34c98a, #2b9de0); display: grid; place-items: center; color: #06131f; font-weight: 800; }
+.rp-meta { text-align: right; font-size: 10.5px; color: #475467; line-height: 1.55; }
+.rp-meta b { color: #101828; }
+.rp-kicker { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #0f7b52; margin-bottom: 4px; }
+.rp-title-row { margin-top: 20px; }
+.rp-title-row .sub { color: #475467; font-size: 12.5px; }
+
+.rp-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 16px; }
+.rp-kpi { border: 1px solid #e4e7ec; border-radius: 8px; padding: 11px 12px; background: #f8fafc; }
+.rp-kpi .lbl { font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.08em; color: #667085; font-weight: 700; }
+.rp-kpi .val { font-family: var(--mono); font-size: 18px; font-weight: 700; color: #0b1220; margin-top: 2px; letter-spacing: -0.02em; }
+.rp-kpi.hero { background: #ecfdf3; border-color: #a6f4c5; }
+.rp-kpi.hero .val { color: #05603a; font-size: 22px; }
+.rp-kpi .sm { font-size: 9.5px; color: #667085; margin-top: 2px; }
+
+.rp-dist { margin-top: 16px; border: 1px solid #e4e7ec; border-radius: 8px; padding: 16px 18px 10px; }
+.rp-dist-track { position: relative; height: 42px; margin: 18px 8px 4px; }
+.rp-dist-axis { position: absolute; left: 0; right: 0; top: 20px; height: 1.5px; background: #cbd5e1; }
+.rp-dist-band { position: absolute; top: 12px; height: 18px; background: #d1fadf; border: 1px solid #34c98a; border-radius: 9px; }
+.rp-dist-median { position: absolute; top: 4px; width: 2.5px; height: 34px; background: #0f7b52; }
+.rp-dist-dot { position: absolute; top: 16px; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: #2b9de0; border: 1.5px solid #ffffff; box-shadow: 0 0 0 1px #2b9de0; }
+.rp-dist-dot.unv { background: #ffffff; border: 1.5px dashed #d97706; }
+.rp-dist-scale { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 9.5px; color: #667085; margin: 0 8px; }
+
+.report-sheet table { width: 100%; border-collapse: collapse; font-size: 10.5px; }
+.report-sheet th { text-align: left; font-size: 9px; text-transform: uppercase; letter-spacing: 0.06em; color: #667085; border-bottom: 1.5px solid #cbd5e1; padding: 6px 6px; }
+.report-sheet td { padding: 6px 6px; border-bottom: 1px solid #e4e7ec; vertical-align: top; }
+.report-sheet td.num, .report-sheet th.num { font-family: var(--mono); white-space: nowrap; text-align: right; }
+.report-sheet tr { page-break-inside: avoid; }
+.rp-ok { color: #05603a; font-weight: 700; }
+.rp-warn { color: #b54708; font-weight: 700; }
+.rp-quote { color: #475467; font-style: italic; }
+.rp-src-url { font-family: var(--mono); font-size: 9px; color: #667085; word-break: break-all; }
+.rp-source { border: 1px solid #e4e7ec; border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; page-break-inside: avoid; }
+.rp-source-top { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+.rp-source-title { font-weight: 700; font-size: 11.5px; }
+.rp-source-meta { font-size: 9.5px; color: #667085; white-space: nowrap; }
+.rp-source blockquote { margin: 6px 0 4px; padding-left: 9px; border-left: 2px solid #34c98a; color: #344054; font-style: italic; font-size: 10.5px; }
+.rp-source blockquote span { font-family: var(--mono); font-style: normal; color: #667085; font-size: 9.5px; }
+.rp-method li { margin-bottom: 4px; }
+.rp-method, .rp-fine { font-size: 10.5px; color: #475467; }
+.rp-footer { margin-top: 26px; padding-top: 12px; border-top: 1px solid #e4e7ec; display: flex; justify-content: space-between; gap: 20px; font-size: 9.5px; color: #667085; }
+.rp-note { font-size: 10.5px; color: #475467; }
+
+@media (max-width: 700px) {
+  .report-sheet { padding: 26px 20px 34px; }
+  .rp-head { flex-direction: column; }
+  .rp-meta { text-align: left; }
+  .rp-kpis { grid-template-columns: 1fr 1fr; }
+}
+
+@page { size: A4; margin: 13mm 12mm; }
+@media print {
+  body.report-body { background: #ffffff !important; }
+  .no-print { display: none !important; }
+  .report-sheet { width: 100%; margin: 0; padding: 0; box-shadow: none; border-radius: 0; font-size: 10.5px; }
+  .report-sheet h1 { font-size: 21px; }
+  .report-sheet h2 { font-size: 12px; margin-top: 16px; break-after: avoid; }
+  .report-sheet a { color: #101828; text-decoration: none; }
+  .rp-source { break-inside: avoid; }
+  .rp-kpis { grid-template-columns: repeat(4, 1fr); }
+}
