@@ -524,8 +524,8 @@
 
   function lockedBlock(text) {
     return '<div class="locked" style="margin-top:12px;min-height:120px"><div class="locked-blur sources-list">' +
-      '<div class="source-item"><div class="source-title">Hidden source</div><blockquote class="source-quote">“The median freelance rate is $000/hour, with a typical range of $000–$000.”</blockquote></div>' +
-      '<div class="source-item"><div class="source-title">Hidden source</div><blockquote class="source-quote">“Senior freelancers charge $000 to $000 per hour in this market.”</blockquote></div></div>' +
+      '<div class="mock-item"><div class="mock-title">Hidden source</div><blockquote class="mock-quote">“The median freelance rate is $000/hour, with a typical range of $000–$000.”</blockquote></div>' +
+      '<div class="mock-item"><div class="mock-title">Hidden source</div><blockquote class="mock-quote">“Senior freelancers charge $000 to $000 per hour in this market.”</blockquote></div></div>' +
       '<div class="lock-overlay"><div class="lock-box"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10" stroke="currentColor" stroke-width="1.8"/></svg>' +
       '<p><strong>' + esc(text) + "</strong></p><button class=\"btn btn-primary btn-sm\" type=\"button\" data-open-modal>Unlock Pro — $9</button></div></div></div>";
   }
